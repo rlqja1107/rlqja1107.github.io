@@ -535,6 +535,20 @@ footer.sticky-bottom {
   text-align: right;
 }
 
+.news .news-more {
+  text-align: right;
+}
+.news .news-more a.btn {
+  color: var(--global-text-color);
+  border: 1px solid var(--global-text-color);
+  padding: 0.25rem 1rem;
+  margin: 0;
+}
+.news .news-more a.btn:hover {
+  color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+}
+
 .publications {
   margin-top: 2rem;
 }
