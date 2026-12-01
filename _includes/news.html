@@ -1,25 +1,33 @@
-          
+          {%- comment -%}
+            Without a limit: every news item (used by the /news/ page).
+            With limit=N: only the latest N items plus an "All news" button (used by the about page).
+          {%- endcomment -%}
           <div class="news">
-            <h2>News</h2>
-            {% if site.news != blank -%} 
+            {% if site.news != blank -%}
             <div class="table-responsive">
               <table class="table table-sm table-borderless">
-              {%- assign news = site.news | reverse -%} 
-              {% for item in news limit: site.news_limit %} 
+              {%- assign news = site.news | reverse -%}
+              {%- assign news_limit = include.limit | default: news.size -%}
+              {% for item in news limit: news_limit %}
                 <tr>
                   <th scope="row">{{ item.date | date: "%b %-d, %Y" }}</th>
                   <td>
-                    {% if item.inline -%} 
+                    {% if item.inline -%}
                       {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
-                    {%- else -%} 
+                    {%- else -%}
                       <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-                    {%- endif %} 
+                    {%- endif %}
                   </td>
                 </tr>
-              {%- endfor %} 
+              {%- endfor %}
               </table>
             </div>
-          {%- else -%} 
+            {%- if include.limit %}
+            <div class="news-more">
+              <a class="btn btn-sm z-depth-0" href="{{ '/news/' | relative_url }}" role="button">All news &rarr;</a>
+            </div>
+            {%- endif %}
+          {%- else -%}
             <p>No news so far...</p>
-          {%- endif %} 
+          {%- endif %}
           </div>

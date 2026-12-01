@@ -41,9 +41,10 @@ layout: default
           </div>
 
           {% if page.news -%}
-          <!-- News -->
+          <!-- News (latest items only; the full list lives at /news/) -->
             <br>
-            {%- include news.html %}
+            <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit;">News</a></h2>
+            {%- include news.html limit=site.announcements.limit %}
           {%- endif %}
 
           {% if page.sections %}
